@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>股价提醒 · 安卓下载</title>
+<style>
+  body { margin: 0; background: #f7f7f5; color: #242629; font: 16px/1.6 system-ui, sans-serif; }
+  main { max-width: 32rem; margin: 56px auto; padding: 0 18px 24px; }
+  section { background: white; border: 1px solid #e4e4df; border-radius: 12px; padding: 24px; }
+  h1 { margin: 0 0 4px; font-size: 27px; }
+  p { margin: 0 0 18px; color: #4b5056; }
+  a { color: #a11d28; }
+  #download { display: inline-block; background: #b5222c; color: white; border-radius: 7px; padding: 10px 16px; text-decoration: none; }
+  .feed { margin: 18px 0 0; }
+</style>
+<main><section>
+  <h1>股价提醒</h1>
+  <p id="version">Android 8.0 或更新版本</p>
+  <a id="download" href="price-alert-1.0.0.apk">下载 APK</a>
+  <p class="feed"><a href="latest.json">更新地址</a></p>
+</section></main>
+<script>
+  fetch('latest.json', {cache: 'no-store'}).then(response => {
+    if (!response.ok) throw new Error('Release unavailable');
+    return response.json();
+  }).then(release => {
+    if (!/^price-alert-\d+(\.\d+){1,3}\.apk$/.test(release.apk)) return;
+    document.getElementById('download').href = release.apk;
+    document.getElementById('version').textContent = 'Android 8.0 或更新版本 · v' + release.versionName;
+  }).catch(() => {});
+</script>
+</html>
